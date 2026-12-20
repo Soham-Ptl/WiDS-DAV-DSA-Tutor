@@ -10,6 +10,7 @@
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
+
 Question: Explain Sqrt Tree, including the operations it supports, preprocessing complexity, space complexity, and query complexity.
 
 LLM answer: The model claimed that Sqrt Tree provides $O(1)$ query time only for idempotent operations, while general associative operations require $O(\log\log N)$ time. It also described the recursive block-size sequence as $ N \rightarrow \sqrt N \rightarrow \log N \rightarrow \log\log N$, and claimed that the structure uses sparse tables across block summaries.
@@ -24,6 +25,7 @@ Why it went wrong: The model appears to have mixed up the basic recursive Sqrt T
 Reference: CP-Algorithms – Sqrt Tree
 
 - What changing the system prompt did:
+
 System prompt modification: I modified the system prompt to instruct the LLM to be technically precise, verify complexity claims, distinguish between basic and optimized algorithm versions, and acknowledge uncertainty.
 
 Result: The modified prompt improved the answer. It correctly identified the supported associative operations and preprocessing and space complexities. However, it still mixed up the basic recursive and optimized Sqrt Tree query methods, incorrectly describing the basic recursive query procedure as having $O(1)$ complexity. It also gave an inaccurate description of the optimized structure's internal implementation.
