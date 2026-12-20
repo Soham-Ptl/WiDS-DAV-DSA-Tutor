@@ -1,0 +1,82 @@
+# Week 1 Report: Soham Patel (Soham-Ptl)
+
+> Copy this file to `reports/week1.md` and fill it in. Short and honest beats long and polished.
+> Tables and numbers are great; "I'm not sure why" is a perfectly good answer if you explain what you tried.
+
+## Setup
+- LLM provider and model: Google and Gemini 3.5 flash lite
+- Embedding model: 
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 
+
+## Task 0: First LLM call
+- Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
+Question: Explain Sqrt Tree, including the operations it supports, preprocessing complexity, space complexity, and query complexity.
+
+LLM answer: The model claimed that Sqrt Tree provides $O(1)$ query time only for idempotent operations, while general associative operations require $O(\log\log N)$ time. It also described the recursive block-size sequence as $N \rightarrow \sqrt N \rightarrow \log N \rightarrow \log\log N$, and claimed that the structure uses sparse tables across block summaries.
+
+Correct answer: An optimized Sqrt Tree supports $O(1)$ range queries for general associative operations, not just idempotent ones. Its preprocessing time and space complexity are both $O(N\log\log N)$. Its recursive construction divides a segment into blocks of approximately square-root size, producing the sequence:
+$N \rightarrow N^{1/2} \rightarrow N^{1/4}\rightarrow N^{1/8} \rightarrow \cdots$
+
+This gives a recursion depth of $O(\log\log N)$. The basic recursive version has $O(\log\log N)$ query time, while the optimized version achieves $O(1)$.
+
+Why it went wrong: The model appears to have mixed up the basic recursive Sqrt Tree with its optimized version and confused the requirements for idempotent operations with those for general associative operations. It also gave an incorrect block-size sequence and an inaccurate description of the data structure's internal construction. The answer sounded detailed and convincing, but several of its technical claims were incorrect.
+
+Reference: CP-Algorithms – Sqrt Tree
+- What changing the system prompt did:
+- *(Level 3)* average latency, tokens per call, temperature experiment:
+
+## Task 1: Corpus and chunking
+| | fixed-size | heading-based |
+|---|---|---|
+| chunks | | |
+| min / median / max size | | |
+
+- A badly cut fixed-size chunk and why it would hurt search:
+- One design decision you made, and why:
+
+## Task 2: BM25
+- Worked example result (your scores for "negative weights"):
+- Queries where BM25 worked / failed, and why:
+- *(Level 3)* speed before/after, library comparison, best k1/b:
+
+## Task 3: Embeddings
+| query | BM25 good? | embeddings good? |
+|---|---|---|
+| | | |
+
+- When does each win, in your own words?
+- *(Level 3)* cache, model comparison:
+
+## Task 4: Benchmark and evaluation
+**All questions:**
+
+| retriever | recall@1 | recall@3 | recall@5 | recall@10 | mrr |
+|---|---|---|---|---|---|
+| bm25 | | | | | |
+| dense | | | | | |
+
+**My 10 questions:** (same table)
+
+**5 failures analyzed:**
+1.
+2.
+3.
+4.
+5.
+
+*(Level 3)* experiment tables (chunking, k1/b, models, hybrid), failure categories with counts, and your recommendation:
+
+## Task 5: RAG with citations
+- Summary line from `compare_baseline.py`:
+- RAG clearly better (question + why):
+- Plain LLM better or equal (question + why):
+- RAG failed (question + why):
+- *(Level 3)* refusal rate on unanswerable questions, citation faithfulness (x/10), prompt experiments:
+
+## Reflection
+- The most surprising thing this week:
+- What still feels fuzzy:
+- 3 questions for my mentor:
+  1.
+  2.
+  3.
