@@ -35,13 +35,15 @@ Conclusion: The modified system prompt reduced some hallucinations but did not e
 - *(Level 3)* average latency, tokens per call, temperature experiment:
 
 ## Task 1: Corpus and chunking
-| | fixed-size | heading-based |
-|---|---|---|
-| chunks | | |
-| min / median / max size | | |
 
-- A badly cut fixed-size chunk and why it would hurt search:
-- One design decision you made, and why:
+|                         | **fixed-size** | **heading-based** |
+| ----------------------- | -------------- | ----------------- |
+| chunks                  | 1,858          | 1,048             |
+| min / median / max size | 108 / 1,000 / 1,000 characters | 31 / 966 / 15,775 characters |
+
+- **A badly cut fixed-size chunk and why it would hurt search:** In algebra/all-submasks.md, one chunk ends with the incomplete phrase "we will remove ", while the next chunk starts with "d we want to move on to the next bitmask". This splits a sentence and even a word across two chunks. If a user searches for information about moving to the next bitmask, the retrieved chunk might lack the preceding context needed to understand the explanation. This can cause the LLM to give an incomplete or incorrect answer.
+
+- **One design decision you made, and why:** I made the heading-based parser ignore heading-like lines inside fenced code blocks. I used an in_code flag to track code fences. This prevents lines such as C++ #include from being incorrectly interpreted as Markdown headings and splitting a section in the wrong place.
 
 ## Task 2: BM25
 - Worked example result (your scores for "negative weights"):

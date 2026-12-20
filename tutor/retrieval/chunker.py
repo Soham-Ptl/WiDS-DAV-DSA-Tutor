@@ -71,7 +71,18 @@ def chunk_fixed_size(text: str, size: int = 1000, overlap: int = 100) -> list[st
     # TODO (Task 1, Level 1)
     # Hint: step = size - overlap. Loop `start` over range(0, len(text), step) and take
     #       text[start:start + size]. Stop once a piece reaches the end of the text.
-    raise NotImplementedError("Task 1 Level 1: chunk_fixed_size")
+
+    chunks = []
+    step = size - overlap
+
+    for start in range(0, len(text), step):
+        chunk = text[start:start + size]
+        chunks.append(chunk)
+
+        if start + size >= len(text):
+            break
+
+    return chunks
 
 
 # ----------------------------------------------------------------------------
@@ -104,7 +115,51 @@ def split_into_sections(markdown: str) -> list[tuple[str, str]]:
     #             (append a marker like ("__noise__", []) for noise so its lines go nowhere useful)
     #       - otherwise append the line to the LAST section's list of lines
     #   finally join each section's lines with "\n", strip, and keep non-noise, non-empty ones.
-    raise NotImplementedError("Task 1 Level 2: split_into_sections")
+
+    sections = [("Introduction", [], False)]
+
+    current_h2 = ""
+    parent_is_noise = False
+    in_code = False
+
+    for line in markdown.splitlines():
+
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            sections[-1][1].append(line)
+            continue
+
+        if in_code:
+            sections[-1][1].append(line)
+            continue
+
+        if line.startswith("# "):
+            continue
+
+        if line.startswith("## "):
+            heading = line[3:].strip()
+            current_h2 = heading
+            parent_is_noise = is_noise_heading(heading)
+            sections.append((heading,[],parent_is_noise))
+
+        elif line.startswith("### "):
+            heading = line[4:].strip()
+            path = f"{current_h2} > {heading}"
+            is_noise = parent_is_noise or is_noise_heading(heading)
+            sections.append((path,[],is_noise))
+
+        else:
+            sections[-1][1].append(line)
+
+    result = []
+
+    for path, lines, is_noise in sections:
+        body = "\n".join(lines).strip()
+
+        if not is_noise and body:
+            result.append((path, body))
+
+    return result
 
 
 # ----------------------------------------------------------------------------
