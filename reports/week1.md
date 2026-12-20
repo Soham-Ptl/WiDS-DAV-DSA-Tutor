@@ -46,8 +46,11 @@ Conclusion: The modified system prompt reduced some hallucinations but did not e
 - **One design decision you made, and why:** I made the heading-based parser ignore heading-like lines inside fenced code blocks. I used an in_code flag to track code fences. This prevents lines such as C++ #include from being incorrectly interpreted as Markdown headings and splitting a section in the wrong place.
 
 ## Task 2: BM25
-- Worked example result (your scores for "negative weights"):
-- Queries where BM25 worked / failed, and why:
+- Worked example result (your scores for "negative weights"): [0.963, 1.039, 0.000]
+
+- Queries where BM25 worked / failed, and why:  
+The query "how can I make sure every location can reach every other location" was intended to retrieve information about Strongly Connected Components (SCCs). Instead, all five top results came from geometry/point-location.md, which discusses point location in planar subdivisions. This happened because BM25 relies on keyword matching rather than understanding the meaning of a query. Since the query did not contain the technical terms used in the relevant graph-theory documentation, BM25 retrieved unrelated results. This demonstrates a limitation of keyword-based retrieval when handling semantically equivalent but differently worded queries.
+
 - *(Level 3)* speed before/after, library comparison, best k1/b:
 
 ## Task 3: Embeddings
