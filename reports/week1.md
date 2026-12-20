@@ -12,7 +12,7 @@
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
 Question: Explain Sqrt Tree, including the operations it supports, preprocessing complexity, space complexity, and query complexity.
 
-LLM answer: The model claimed that Sqrt Tree provides $O(1)$ query time only for idempotent operations, while general associative operations require $O(\log\log N)$ time. It also described the recursive block-size sequence as $N \rightarrow \sqrt N \rightarrow \log N \rightarrow \log\log N$, and claimed that the structure uses sparse tables across block summaries.
+LLM answer: The model claimed that Sqrt Tree provides $O(1)$ query time only for idempotent operations, while general associative operations require $O(\log\log N)$ time. It also described the recursive block-size sequence as $ N \rightarrow \sqrt N \rightarrow \log N \rightarrow \log\log N$, and claimed that the structure uses sparse tables across block summaries.
 
 Correct answer: An optimized Sqrt Tree supports $O(1)$ range queries for general associative operations, not just idempotent ones. Its preprocessing time and space complexity are both $O(N\log\log N)$. Its recursive construction divides a segment into blocks of approximately square-root size, producing the sequence:
 $N \rightarrow N^{1/2} \rightarrow N^{1/4}\rightarrow N^{1/8} \rightarrow \cdots$
@@ -22,7 +22,14 @@ This gives a recursion depth of $O(\log\log N)$. The basic recursive version has
 Why it went wrong: The model appears to have mixed up the basic recursive Sqrt Tree with its optimized version and confused the requirements for idempotent operations with those for general associative operations. It also gave an incorrect block-size sequence and an inaccurate description of the data structure's internal construction. The answer sounded detailed and convincing, but several of its technical claims were incorrect.
 
 Reference: CP-Algorithms – Sqrt Tree
+
 - What changing the system prompt did:
+System prompt modification: I modified the system prompt to instruct the LLM to be technically precise, verify complexity claims, distinguish between basic and optimized algorithm versions, and acknowledge uncertainty.
+
+Result: The modified prompt improved the answer. It correctly identified the supported associative operations and preprocessing and space complexities. However, it still mixed up the basic recursive and optimized Sqrt Tree query methods, incorrectly describing the basic recursive query procedure as having $O(1)$ complexity. It also gave an inaccurate description of the optimized structure's internal implementation.
+
+Conclusion: The modified system prompt reduced some hallucinations but did not eliminate them. This demonstrates that system prompts can improve an LLM's responses, but cannot guarantee technical correctness.
+
 - *(Level 3)* average latency, tokens per call, temperature experiment:
 
 ## Task 1: Corpus and chunking

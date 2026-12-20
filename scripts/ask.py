@@ -20,7 +20,15 @@ def main():
     args = ap.parse_args()
 
     if args.no_rag:
-        print(answer_without_rag(args.question)["answer"])
+        system_prompt = """
+        You are an expert DSA tutor.
+        Be technically precise. Verify complexity claims,
+        distinguish between basic and optimized versions,
+        and never guess. If unsure, admit it.
+        """
+
+        from tutor import llm
+        print(llm.ask(args.question, system=system_prompt))
         return
 
     from tutor.corpus import load_corpus
