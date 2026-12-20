@@ -6,7 +6,7 @@
 ## Setup
 - LLM provider and model: Google and Gemini 3.5 flash lite
 - Embedding model: 
-- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 1-2, T2: 1-2, T3: 1-2, T4: 1-2
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
@@ -51,11 +51,16 @@ Conclusion: The modified system prompt reduced some hallucinations but did not e
 - *(Level 3)* speed before/after, library comparison, best k1/b:
 
 ## Task 3: Embeddings
+
 | query | BM25 good? | embeddings good? |
 |---|---|---|
-| | | |
+| How do I order tasks so each comes after the ones it depends on? | No. Retrieved unrelated chunks (Knapsack, Binary Search, RMQ, etc.) instead of Topological Sorting. The query describes the concept without using matching technical keywords. | To be filled in Task 3. |
+|---|---|---|
+| fenwick tree prefix sum | Yes. All five results came from the Fenwick Tree article. The retrieved chunks contain relevant implementations and explanations of prefix sums. | To be filled in Task 3. |
 
 - When does each win, in your own words?
+BM25 works better when the query contains specific keywords that directly match words in the documents. For example, searching for "Fenwick Tree prefix sum" retrieved relevant sections from the Fenwick Tree article.However, BM25 does not perform as well when the query uses words that do not match those in the documents, even if they express the same meaning. For example, searching for "shortest path between cities" may not easily retrieve Dijkstra's algorithm because the query uses different wording from the documentation.
+
 - *(Level 3)* cache, model comparison:
 
 ## Task 4: Benchmark and evaluation
