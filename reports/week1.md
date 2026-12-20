@@ -6,7 +6,7 @@
 ## Setup
 - LLM provider and model: Google and Gemini 3.5 flash lite
 - Embedding model: 
-- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 1-2, T2: 1-2, T3: 1-2, T4: 1-2
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 1-2, T2: 1-2, T3: 1-2.
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
@@ -57,12 +57,11 @@ The query "how can I make sure every location can reach every other location" wa
 
 | query | BM25 good? | embeddings good? |
 |---|---|---|
-| How do I order tasks so each comes after the ones it depends on? | No. Retrieved unrelated chunks (Knapsack, Binary Search, RMQ, etc.) instead of Topological Sorting. The query describes the concept without using matching technical keywords. | To be filled in Task 3. |
-|---|---|---|
-| fenwick tree prefix sum | Yes. All five results came from the Fenwick Tree article. The retrieved chunks contain relevant implementations and explanations of prefix sums. | To be filled in Task 3. |
+| Can a route with more stops sometimes be cheaper overall because some connections reduce the total accumulated cost? | No | Yes |
 
 - When does each win, in your own words?
-BM25 works better when the query contains specific keywords that directly match words in the documents. For example, searching for "Fenwick Tree prefix sum" retrieved relevant sections from the Fenwick Tree article.However, BM25 does not perform as well when the query uses words that do not match those in the documents, even if they express the same meaning. For example, searching for "shortest path between cities" may not easily retrieve Dijkstra's algorithm because the query uses different wording from the documentation.
+BM25 works best when the query contains specific technical keywords that also appear in the documentation. It relies on keyword matching, so it can struggle when users describe a concept indirectly or use different wording.
+Embeddings work best when the query describes a concept in natural language without necessarily using the exact technical terms. They capture semantic similarities between words and sentences. In my experiments, embeddings retrieved more consistently relevant results for the indirect route-cost query, while BM25 returned some unrelated documents. However, embeddings can also fail to retrieve the intended topic, so neither method is perfect.
 
 - *(Level 3)* cache, model comparison:
 
