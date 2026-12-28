@@ -6,7 +6,7 @@
 ## Setup
 - LLM provider and model: Google and Gemini 3.5 flash lite
 - Embedding model: 
-- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-3, T1: 1-3, T2: 1-2, T3: 1-2, T4: 1-2, T5: 1
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-3, T1: 1-3, T2: 1-2, T3: 1-2, T4: 1-2, T5: 1-2
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
