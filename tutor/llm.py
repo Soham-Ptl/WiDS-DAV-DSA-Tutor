@@ -4,9 +4,8 @@ Every LLM call in this project goes through `chat()`. Keeping it in one place me
 that later we can log cost/latency, cache answers or swap providers in one line.
 """
 from __future__ import annotations
-
 import time
-
+from openai import RateLimitError, APITimeoutError, APIConnectionError
 from tutor import config
 
 _client = None
@@ -46,9 +45,26 @@ def chat(messages: list[dict], model: str | None = None, temperature: float = 0.
     if not model:
         raise RuntimeError("LLM_MODEL is not set in your .env")
 
-    response = client.chat.completions.create(model=model, messages=messages, temperature=temperature, max_tokens=max_tokens)
+    for attempt in range(retries):
+        start = time.perf_counter()
 
-    return response.choices[0].message.content or ""
+        try:
+            response = client.chat.completions.create(model=model, messages=messages, temperature=temperature, max_tokens=max_tokens)
+
+            elapsed = time.perf_counter() - start
+            usage = getattr(response, "usage", None)
+
+            print({"model": model, "latency": elapsed, "prompt_tokens": usage.prompt_tokens if usage else 0, "completion_tokens": usage.completion_tokens if usage else 0})
+
+            return response.choices[0].message.content or ""
+
+        except (RateLimitError, APITimeoutError, APIConnectionError):
+            if attempt == retries - 1:
+                raise
+
+            wait_time = 5 * (2 ** attempt)
+            print(f"API error. Retrying in {wait_time} seconds...")
+            time.sleep(wait_time)
 
 
 def ask(question: str, system: str = "You are a helpful tutor for data structures and algorithms.") -> str:

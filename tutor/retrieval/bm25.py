@@ -91,6 +91,17 @@ class BM25:
             self.df.update(set(doc))
 
         self.idf = {token: self._idf(df) for token, df in self.df.items()}
+
+        self.vocab = list(self.df.keys())
+        self.term_to_idx = {token: i for i, token in enumerate(self.vocab)}
+        self.tf_matrix = np.zeros((self.N, len(self.vocab)))
+
+        for doc_idx, tf_counter in enumerate(self.tfs):
+            for token, tf in tf_counter.items():
+                self.tf_matrix[doc_idx, self.term_to_idx[token]] = tf
+
+        self.idf_array = np.array([self.idf[token] for token in self.vocab])
+
         return self
 
     def _idf(self, df: int) -> float:
@@ -104,18 +115,20 @@ class BM25:
         # for every token t in the query (skip tokens with no idf, they appear in no document):
         #     for every document i: add  idf(t) * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len_i / avgdl))
         # Start with plain Python loops. Level 3 asks you to make it faster with numpy.
-        scores = np.zeros(self.N)
-        for token in query_tokens:
-            if token not in self.idf:
-                continue
 
-            idf = self.idf[token]
-            for i in range(self.N):
-                tf = self.tfs[i][token]
-                dl = self.doc_lens[i]
-                numerator = tf * (self.k1 + 1)
-                denominator = (tf + self.k1 * (1 - self.b + self.b * dl / self.avgdl))
-                scores[i] += idf * numerator / denominator
+        scores = np.zeros(self.N)
+
+        if self.N == 0 or self.avgdl == 0:
+            return 
+
+        for token in query_tokens:
+            if token not in self.term_to_idx:
+                continue
+            idx = self.term_to_idx[token]
+            tf = self.tf_matrix[:, idx]
+            numerator = tf * (self.k1 + 1)
+            denominator = (tf + self.k1 * (1 - self.b + self.b * self.doc_lens / self.avgdl))
+            scores += self.idf_array[idx] * numerator / denominator
 
         return scores
 

@@ -6,7 +6,7 @@
 ## Setup
 - LLM provider and model: Google and Gemini 3.5 flash lite
 - Embedding model: 
-- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 1-2, T2: 1-2, T3: 1-2.
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-3, T1: 1-3, T2: 1-2, T3: 1-2, T4: 1-2, T5: 1
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
@@ -33,6 +33,18 @@ Result: The modified prompt improved the answer. It correctly identified the sup
 Conclusion: The modified system prompt reduced some hallucinations but did not eliminate them. This demonstrates that system prompts can improve an LLM's responses, but cannot guarantee technical correctness.
 
 - *(Level 3)* average latency, tokens per call, temperature experiment:
+
+Average latency and tokens per call:
+- Average API latency: 3.07 seconds
+- Average prompt tokens per call: 8
+- Average completion tokens per call: 779.33
+- Total tokens used: 2362.
+Temperature experiment:
+
+I asked the same question three times at temperature 0 and three times at temperature 1.0.
+- At temperature 0, the responses were more consistent, with similar explanations and structure across runs.
+- At temperature 1.0, the responses showed more variation in wording, examples and presentation.
+- Temperature 0 is preferable for experiments because it reduces randomness and makes results more reproducible, allowing us to compare different runs more fairly.
 
 ## Task 1: Corpus and chunking
 
@@ -68,33 +80,49 @@ Embeddings work best when the query describes a concept in natural language with
 ## Task 4: Benchmark and evaluation
 **All questions:**
 
-| retriever | recall@1 | recall@3 | recall@5 | recall@10 | mrr |
-|---|---|---|---|---|---|
-| bm25 | | | | | |
-| dense | | | | | |
+| retriever | recall@1 | recall@3 | recall@5 | recall@10 | MRR |
+| ------------- | ------------ | ------------ | ------------ | ------------- |---|
+| bm25          | 0.342        | 0.483        | 0.533        | 0.575         |   |
+| dense         | 0.467        | 0.658        | 0.758        | 0.883         |   |
 
-**My 10 questions:** (same table)
+**My 10 questions:** 
+
+|   retriever   |   recall@1   |   recall@3   |   recall@5   |   recall@10   | MRR |
+| ------------- | ------------ | ------------ | ------------ | ------------- | --- |
+| bm25          | 0.200        | 0.400        | 0.450        | 0.500         |     |
+| dense         | 0.300        | 0.650        | 0.700        | 0.900         |     |
 
 **5 failures analyzed:**
-1.
-2.
-3.
-4.
-5.
+1. BM25 – Friendship groups (soham-01): BM25 failed to retrieve the Disjoint Set Union (DSU) document in its top 10 results. The question describes dynamically connecting people and checking whether they belong to the same group, but uses natural language rather than terms like DSU or union-find.
+
+2. BM25 – Shortest path in a maze (soham-02): BM25 failed to retrieve the BFS document. Although the question describes finding the route with the fewest moves, it does not explicitly mention BFS, making keyword matching difficult.
+
+3. BM25 – Dijkstra's algorithm (soham-03): BM25 did not retrieve the Dijkstra document in its top 10 results, despite the question mentioning non-negative road costs and cheapest routes. This shows that matching individual keywords does not always capture the intended algorithm.
+
+4. Dense – Dynamic range queries (soham-05): Dense retrieval failed to retrieve the Segment Tree document in its top 10 results. The question describes frequent updates and minimum or sum queries over intervals, but the retriever instead returned documents about maximum-average segments, MEX, and sparse tables.
+
+5. Dense – String pattern matching (soham-09): Dense retrieval ranked the correct Prefix Function document at position 10. The question describes reusing previously matched characters after a mismatch, but the retriever ranked related string algorithms such as Rabin–Karp and suffix automata higher.
 
 *(Level 3)* experiment tables (chunking, k1/b, models, hybrid), failure categories with counts, and your recommendation:
 
 ## Task 5: RAG with citations
-- Summary line from `compare_baseline.py`:
-- RAG clearly better (question + why):
-- Plain LLM better or equal (question + why):
-- RAG failed (question + why):
+- Summary line from `compare_baseline.py`: 10 questions. RAG answers with at least one citation: 5/10. Answers citing a source that doesn't exist: 0/10. Answers saying 'not in my notes': 5/10.
+
+- RAG clearly better (question + why): soham-10 (0-1 Knapsack). RAG gives the correct DP recurrence, explains the state transitions, and provides valid citations. It is concise and accurate.
+
+- Plain LLM better or equal (question + why): soham-01 (DSU), soham-02 (BFS), soham-03 (Dijkstra), soham-04 (Range Sum Queries), soham-06 (Negative Edge Weights), and soham-08 (Strongly Connected Components). The plain LLM gives correct, detailed explanations, while RAG fails to find the relevant information or gives an incorrect approach in soham-08. For soham-07, both are correct, but the plain LLM explains the algorithm in greater detail.
+
+- RAG failed (question + why): soham-01, soham-02, soham-03, soham-04, and soham-06. RAG responds with "I couldn't find this in my notes" despite relevant topics existing in the knowledge base. In soham-08, it retrieves an irrelevant connected-components approach instead of a strongly connected components algorithm.
+
+
 - *(Level 3)* refusal rate on unanswerable questions, citation faithfulness (x/10), prompt experiments:
 
 ## Reflection
-- The most surprising thing this week:
-- What still feels fuzzy:
+- The most surprising thing this week: Even when the correct information exists in the knowledge base, RAG doesn't always retrieve it. Retrieval quality can matter just as much as the LLM's ability to generate answers.
+
+- What still feels fuzzy: How to improve BM25 retrieval so that it finds the most relevant chunks, especially when the user's wording differs from the wording in the documents.
+
 - 3 questions for my mentor:
-  1.
-  2.
-  3.
+1. How can I evaluate whether RAG is genuinely better than a plain LLM beyond just checking citation accuracy?
+2. How can I improve BM25 retrieval when relevant documents exist but aren't being retrieved?
+3. How should I decide the optimal chunk size and number of retrieved chunks (top-k)?

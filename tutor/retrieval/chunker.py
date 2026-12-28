@@ -179,7 +179,19 @@ def merge_small_sections(sections: list[tuple[str, str]], min_chars: int = 300) 
     # Build a new list `merged` of [path, body] pairs (lists, so you can edit them).
     # For each (path, body): glue it onto merged[-1] if body is small OR merged[-1] is small,
     # otherwise start a new entry. Return a list of tuples.
-    raise NotImplementedError("Task 1 Level 3: merge_small_sections")
+    
+    merged = []
+    for path, body in sections:
+
+        if not merged:
+            merged.append([path, body])
+        elif len(body) < min_chars or len(merged[-1][1]) < min_chars:
+            merged[-1][0] += " + " + path
+            merged[-1][1] += "\n\n" + body
+        else:
+            merged.append([path, body])
+
+    return [(path, body) for path, body in merged]
 
 
 def _blocks(body: str) -> list[str]:
@@ -206,7 +218,25 @@ def split_large_section(body: str, max_chars: int = 2500) -> list[str]:
     # Use the helper _blocks(body): it gives you paragraphs, with code blocks kept whole.
     # Add blocks to a `current` part until adding the next one would go over max_chars,
     # then start a new part.
-    raise NotImplementedError("Task 1 Level 3: split_large_section")
+    
+    blocks = _blocks(body)
+    parts = []
+    current = ""
+
+    for block in blocks:
+
+        if not current:
+            current = block
+        elif len(current) + 2 + len(block) <= max_chars:
+            current += "\n\n" + block
+        else:
+            parts.append(current)
+            current = block
+            
+    if current:
+        parts.append(current)
+
+    return parts
 
 
 # ----------------------------------------------------------------------------

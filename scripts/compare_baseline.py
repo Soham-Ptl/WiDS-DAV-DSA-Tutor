@@ -44,7 +44,7 @@ def main():
                   f"Citation check: cited={c['cited']} invalid={c['invalid']} "
                   f"not_found={c['said_not_found']}\n",
                   "**My verdict:** (which answer is better and why?)\n", "---\n"]
-        time.sleep(1)  # be gentle with free-tier rate limits
+        time.sleep(30)  # be gentle with free-tier rate limits
 
     n = len(questions)
     summary = (f"\n**Summary:** {n} questions. RAG answers with at least one citation: "
