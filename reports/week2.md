@@ -22,10 +22,10 @@ A few honest lines per question is enough.
 4. One thing I understand now: Passing sample tests doesn't guarantee correctness; carefully designed edge cases can expose hidden bugs.
 
 ## Task 3: The stress tester
-1. What I tried first:
-2. What went wrong or confused me:
-3. What I did about it (docs, a friend, AI):
-4. One thing I understand now:
+1. What I tried first: Implemented random testing that generates small inputs and compares my solution against a brute-force solution.
+2. What went wrong or confused me: I was initially confused about how to generate useful test cases and how shrinking helps find a smaller counterexample.
+3. What I did about it (docs, a friend, AI): Studied the youtube video's approach of using random generators, different seeds, and brute-force comparison, and used AI to understand how to implement it in Python.
+4. One thing I understand now: Stress testing automatically finds cases where two solutions disagree, while shrinking reduces a failing case to make the bug easier to understand.
 
 ## Task 4: The speed checker
 1. What I tried first:
