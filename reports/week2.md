@@ -16,10 +16,10 @@ A few honest lines per question is enough.
 4. One thing I understand now: A sandbox must enforce memory, CPU time, and output limits before executing untrusted code. Platform differences can affect how these limits work.
 
 ## Task 2: The bug set
-1. What I tried first:
-2. What went wrong or confused me:
-3. What I did about it (docs, a friend, AI):
-4. One thing I understand now:
+1. What I tried first: Created three buggy solutions and one correct solution using different problems and algorithms.
+2. What went wrong or confused me: Finding unique bugs that passed sample tests but failed on carefully chosen inputs was challenging.
+3. What I did about it (docs, a friend, AI): Used AI to explore bug ideas, manually tested edge cases and ran the bug-set validator.
+4. One thing I understand now: Passing sample tests doesn't guarantee correctness; carefully designed edge cases can expose hidden bugs.
 
 ## Task 3: The stress tester
 1. What I tried first:
