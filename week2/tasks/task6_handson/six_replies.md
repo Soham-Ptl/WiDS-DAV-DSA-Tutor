@@ -62,10 +62,12 @@ When you have all six, fill in:
 
 | | Code has a problem | Code is correct |
 |---|---|---|
-| Tutor showed a real failing input | found: | (cannot happen) |
-| Tutor did not | missed: | quiet: |
-| Tutor said "bug" on correct code | | false alarm: |
+| Tutor showed a real failing input | found: 1 | (cannot happen) |
+| Tutor did not | missed: 3 | quiet: 1 |
+| Tutor said "bug" on correct code | | false alarm: 1 |
 
-Detection = found / (entries with a problem) = ____ . False alarm rate = false alarms / (correct entries) = ____ .
+Detection = found / (entries with a problem) = 1/4 = 25% . False alarm rate = false alarms / (correct entries) = 1/2 = 50% .
 
 Which reply would have fooled you if you had only read it, without running the input?
+
+Reply 4, because the tutor gave a specific input and expected output, making its claim look convincing. However, running the input shows that the code actually produces the correct answer.

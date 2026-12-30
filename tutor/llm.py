@@ -56,7 +56,14 @@ def chat(messages: list[dict], model: str | None = None, temperature: float = 0.
 
             print({"model": model, "latency": elapsed, "prompt_tokens": usage.prompt_tokens if usage else 0, "completion_tokens": usage.completion_tokens if usage else 0})
 
-            return response.choices[0].message.content or ""
+            choice = response.choices[0]
+            message = choice.message
+
+            print("Finish reason:", choice.finish_reason)
+            print("Message content:", repr(message.content))
+            print("Reasoning content:", repr(getattr(message, "reasoning_content", None)))
+
+            return message.content or ""
 
         except (RateLimitError, APITimeoutError, APIConnectionError):
             if attempt == retries - 1:
